@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>VidPort</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.mjs"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" width="0" height="0" aria-hidden="true">
+    <symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v2M3 9h17.5a1.5 1.5 0 0 1 1.4 2L20 19a2 2 0 0 1-2 1.5H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9.3 9.5a2.8 2.8 0 1 1 4.5 2.2Q12 13 12 14m0 3h.01"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="ic-volume" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4zm4 5q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3Z"/></symbol>
+  </svg>
+  <header>
+    <img src="icons/48.png" width="30" height="30" alt="">
+    <strong>VidPort</strong>
+    <button id="help" class="icon" title="Справка и установка" aria-label="Справка и установка"><svg><use href="#ic-help"/></svg></button>
+  </header>
+  <main>
+    <section class="cover" id="cover" hidden>
+      <img id="thumbnail" referrerpolicy="no-referrer" alt="" hidden>
+      <div class="source"><svg class="yt" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="5" fill="#ff1936"/><path fill="white" d="M10 4.6v7.8l6.5-3.9Z"/></svg><span id="source"></span></div>
+      <h1 id="title" dir="auto"></h1>
+    </section>
+    <section id="empty" hidden>
+      <svg class="empty-icon"><use href="#ic-play"/></svg>
+      <h1>Откройте видео на YouTube</h1>
+      <p>Затем нажмите на значок VidPort. Ссылка подставится автоматически.</p>
+      <button id="youtube" class="text-btn">Перейти на YouTube <svg><use href="#ic-arrow"/></svg></button>
+    </section>
+    <section id="options" hidden>
+      <div class="line"><h2>Качество</h2><span class="format"><svg><use href="#ic-volume"/></svg> MP4 со звуком</span></div>
+      <div class="choices" role="group" aria-label="Максимальное качество">
+        <button data-q="best" title="Лучшее доступное качество, включая 4K">Макс.</button>
+        <button data-q="1080" title="Предпочтительно до 1080p">1080p</button>
+        <button data-q="720" title="Предпочтительно до 720p">720p</button>
+        <button data-q="480" title="Предпочтительно до 480p">480p</button>
+      </div>
+    </section>
+    <section id="problem" role="alert" hidden>
+      <p id="reason"></p>
+      <button id="retry" class="text-btn">Проверить подключение</button>
+    </section>
+    <section id="job" hidden>
+      <div class="line">
+        <h2 id="status" role="status"></h2>
+        <span id="speed"></span>
+        <button id="dismiss" class="icon" title="Скрыть" aria-label="Скрыть"><svg><use href="#ic-x"/></svg></button>
+      </div>
+      <p id="detail" dir="auto"></p>
+      <progress id="progress" max="100"></progress>
+    </section>
+    <button id="download" class="primary" hidden disabled><svg><use href="#ic-download"/></svg><span>Скачать видео</span></button>
+  </main>
+  <footer>
+    <button id="folder" disabled><svg><use href="#ic-folder"/></svg>Загрузки<span class="slash">/</span>VidPort<svg class="chevron"><use href="#ic-arrow"/></svg></button>
+  </footer>
+</body>
+</html>
